@@ -15,6 +15,7 @@
 #
 #
 # Standard library imports
+import base64
 import ipaddress
 import json
 
@@ -55,7 +56,7 @@ class MicrosoftScomConnector(BaseConnector):
 
         self.save_progress(MSSCOM_CONNECTING_ENDPOINT_MSG)
         # Execute power shell command
-        status, response = self._execute_ps_command(action_result, MSSCOM_PS_COMMAND.format(command="ls"))
+        status, response = self._execute_ps_command(action_result, self._encode_powershell_command("Get-ChildItem"))
 
         # Something went wrong
         if phantom.is_fail(status):
@@ -79,6 +80,17 @@ class MicrosoftScomConnector(BaseConnector):
         else:
             self.debug_print("FIPS is not enabled")
         return fips_enabled
+
+    @staticmethod
+    def _quote_powershell_literal(value):
+        """Return a PowerShell single-quoted string literal."""
+        return f"'{str(value).replace(chr(39), chr(39) * 2)}'"
+
+    @staticmethod
+    def _encode_powershell_command(command):
+        """Encode a script without passing user values through command-line parsing."""
+        encoded_command = base64.b64encode(command.encode("utf-16-le")).decode("ascii")
+        return f"powershell -NoProfile -NonInteractive -EncodedCommand {encoded_command}"
 
     def _execute_ps_command(self, action_result, ps_command):
         """This function is used to execute power shell command.
@@ -159,10 +171,11 @@ class MicrosoftScomConnector(BaseConnector):
         domain = param.get(MSSCOM_PARAM_DOMAIN, "*")
 
         # Prepare power shell command
-        command = f"{MSSCOM_GET_SCOM_AGENT_COMMAND} -DNSHostName *.{domain} | {MSSCOM_CONVERT_TO_CSV_JSON_COMMAND}"
+        domain_filter = self._quote_powershell_literal(f"*.{domain}")
+        command = f"{MSSCOM_GET_SCOM_AGENT_COMMAND} -DNSHostName {domain_filter} | {MSSCOM_CONVERT_TO_CSV_JSON_COMMAND}"
 
         # Execute power shell command
-        status, response = self._execute_ps_command(action_result, MSSCOM_PS_COMMAND.format(command=command))
+        status, response = self._execute_ps_command(action_result, self._encode_powershell_command(command))
 
         # Something went wrong while executing power shell command
         if phantom.is_fail(status):
@@ -205,12 +218,13 @@ class MicrosoftScomConnector(BaseConnector):
 
         # Prepare power shell command to execute
         if computer_name:
-            command = f'{MSSCOM_GET_SCOM_ALERT_COMMAND} -ComputerName "{computer_name}" | {MSSCOM_CONVERT_TO_CSV_JSON_COMMAND}'
+            computer_name_literal = self._quote_powershell_literal(computer_name)
+            command = f"{MSSCOM_GET_SCOM_ALERT_COMMAND} -ComputerName {computer_name_literal} | {MSSCOM_CONVERT_TO_CSV_JSON_COMMAND}"
         else:
             command = f"{MSSCOM_GET_SCOM_ALERT_COMMAND} | {MSSCOM_CONVERT_TO_CSV_JSON_COMMAND}"
 
         # Execute power shell command
-        status, response = self._execute_ps_command(action_result, MSSCOM_PS_COMMAND.format(command=command))
+        status, response = self._execute_ps_command(action_result, self._encode_powershell_command(command))
 
         # Something went wrong
         if phantom.is_fail(status):
@@ -277,7 +291,7 @@ class MicrosoftScomConnector(BaseConnector):
         command = f"{MSSCOM_GET_SCOM_AGENT_COMMAND} -DNSHostName *.* | {MSSCOM_CONVERT_TO_CSV_JSON_COMMAND}"
 
         # Execute power shell command
-        status, response = self._execute_ps_command(action_result, MSSCOM_PS_COMMAND.format(command=command))
+        status, response = self._execute_ps_command(action_result, self._encode_powershell_command(command))
 
         # Something went wrong while executing power shell command
         if phantom.is_fail(status):
