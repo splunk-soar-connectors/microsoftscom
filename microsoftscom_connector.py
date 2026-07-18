@@ -42,7 +42,7 @@ class MicrosoftScomConnector(BaseConnector):
         self._server_url = None
         self._username = None
         self._password = None
-        self._verify_server_cert = False
+        self._verify_server_cert = True
 
     def _handle_test_connectivity(self, param):
         """This function tests the connectivity of an asset with given credentials.
@@ -380,7 +380,9 @@ class MicrosoftScomConnector(BaseConnector):
         self._password = config[MSSCOM_CONFIG_PASSWORD]
 
         # Optional config parameter
-        self._verify_server_cert = config.get(MSSCOM_CONFIG_VERIFY_SSL, False)
+        self._verify_server_cert = config.get(MSSCOM_CONFIG_VERIFY_SSL, True)
+        if not self._verify_server_cert:
+            self.debug_print("WARNING: TLS server certificate verification is disabled for this asset.")
 
         return phantom.APP_SUCCESS
 
