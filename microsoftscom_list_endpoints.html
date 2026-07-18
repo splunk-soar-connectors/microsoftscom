@@ -85,7 +85,7 @@ and limitations under the License.
                 <td>Domain</td>
                 <td>
                   <a href="javascript:;"
-                     onclick="context_menu(this, [{'contains': ['domain'], 'value': '{{ result.param.domain }}' }], 0, {{ container.id }}, null, false);">
+                     onclick="context_menu(this, [{'contains': ['domain'], 'value': '{{ result.param.domain|escapejs }}' }], 0, {{ container.id }}, null, false);">
                     {{ result.param.domain }}
                     &nbsp;
                     <span class="fa fa-caret-down" style="font-size: smaller;"></span>
@@ -104,7 +104,7 @@ and limitations under the License.
                   <td>IP</td>
                   <td>
                     <a href="javascript:;"
-                       onclick="context_menu(this, [{'contains': ['ip'], 'value': '{{ result.param.ip }}' }], 0, {{ container.id }}, null, false);">
+                       onclick="context_menu(this, [{'contains': ['ip'], 'value': '{{ result.param.ip|escapejs }}' }], 0, {{ container.id }}, null, false);">
                       {{ result.param.ip }}
                       &nbsp;
                       <span class="fa fa-caret-down" style="font-size: smaller;"></span>
@@ -117,7 +117,7 @@ and limitations under the License.
                   <td>Computer Name</td>
                   <td>
                     <a href="javascript:;"
-                       onclick="context_menu(this, [{'contains': ['host name'], 'value': '{{ result.param.computer_name }}' }], 0, {{ container.id }}, null, false);">
+                       onclick="context_menu(this, [{'contains': ['host name'], 'value': '{{ result.param.computer_name|escapejs }}' }], 0, {{ container.id }}, null, false);">
                       {{ result.param.computer_name }}
                       &nbsp;
                       <span class="fa fa-caret-down" style="font-size: smaller;"></span>
@@ -171,7 +171,7 @@ and limitations under the License.
                   <td class="widget-td">{{ item.Id }}</td>
                   <td class="widget-td">
                     <a href="javascript:;"
-                       onclick="context_menu(this, [{'contains': ['host name'], 'value': '{{ item.ComputerName }}' }], 0, {{ container.id }}, null, false);">
+                       onclick="context_menu(this, [{'contains': ['host name'], 'value': '{{ item.ComputerName|escapejs }}' }], 0, {{ container.id }}, null, false);">
                       {{ item.ComputerName }}
                       &nbsp;
                       <span class="fa fa-caret-down" style="font-size: smaller;"></span>
@@ -179,7 +179,7 @@ and limitations under the License.
                   </td>
                   <td class="widget-td">
                     <a href="javascript:;"
-                       onclick="context_menu(this, [{'contains': ['host name'], 'value': '{{ item.PrimaryManagementServerName }}' }], 0, {{ container.id }}, null, false);">
+                       onclick="context_menu(this, [{'contains': ['host name'], 'value': '{{ item.PrimaryManagementServerName|escapejs }}' }], 0, {{ container.id }}, null, false);">
                       {{ item.PrimaryManagementServerName }}
                       &nbsp;
                       <span class="fa fa-caret-down" style="font-size: smaller;"></span>
@@ -191,7 +191,7 @@ and limitations under the License.
                         <span class="glyphicon glyphicon-dot"></span>&nbsp;
                         <a class="nowrap"
                            href="javascript:;"
-                           onclick="context_menu(this, [{'contains': ['ip'], 'value': '{{ ip_addr }}' }], 0, {{ container.id }}, null, false);">
+                           onclick="context_menu(this, [{'contains': ['ip'], 'value': '{{ ip_addr|escapejs }}' }], 0, {{ container.id }}, null, false);">
                           {{ ip_addr }}
                           &nbsp;
                           <span class="fa fa-caret-down" style="font-size: smaller;"></span>
@@ -202,7 +202,7 @@ and limitations under the License.
                   </td>
                   <td class="widget-td">
                     <a href="javascript:;"
-                       onclick="context_menu(this, [{'contains': ['port'], 'value': '{{ item.CommunicationPort }}' }], 0, {{ container.id }}, null, false);">
+                       onclick="context_menu(this, [{'contains': ['port'], 'value': '{{ item.CommunicationPort|escapejs }}' }], 0, {{ container.id }}, null, false);">
                       {{ item.CommunicationPort }}
                       &nbsp;
                       <span class="fa fa-caret-down" style="font-size: smaller;"></span>
@@ -210,7 +210,7 @@ and limitations under the License.
                   </td>
                   <td class="widget-td">
                     <a href="javascript:;"
-                       onclick="context_menu(this, [{'contains': ['domain'], 'value': '{{ item.Domain }}' }], 0, {{ container.id }}, null, false);">
+                       onclick="context_menu(this, [{'contains': ['domain'], 'value': '{{ item.Domain|escapejs }}' }], 0, {{ container.id }}, null, false);">
                       {{ item.Domain }}
                       &nbsp;
                       <span class="fa fa-caret-down" style="font-size: smaller;"></span>
@@ -221,7 +221,7 @@ and limitations under the License.
                   <td class="widget-td">{{ item.DisplayName }}</td>
                   <td class="widget-td">
                     <a href="javascript:;"
-                       onclick="context_menu(this, [{'contains': ['host name'], 'value': '{{ item.Name }}' }], 0, {{ container.id }}, null, false);">
+                       onclick="context_menu(this, [{'contains': ['host name'], 'value': '{{ item.Name|escapejs }}' }], 0, {{ container.id }}, null, false);">
                       {{ item.Name }}
                       &nbsp;
                       <span class="fa fa-caret-down" style="font-size: smaller;"></span>
@@ -246,7 +246,7 @@ and limitations under the License.
                   <td class="widget-td">{{ item.RequestCompression }}</td>
                   <td class="widget-td">
                     <a href="javascript:;"
-                       onclick="context_menu(this, [{'contains': ['user name'], 'value': '{{ item.InstalledBy }}' }], 0, {{ container.id }}, null, false);">
+                       onclick="context_menu(this, [{'contains': ['user name'], 'value': '{{ item.InstalledBy|escapejs }}' }], 0, {{ container.id }}, null, false);">
                       {{ item.InstalledBy }}
                       &nbsp;
                       <span class="fa fa-caret-down" style="font-size: smaller;"></span>
