@@ -1,9 +1,9 @@
 # Microsoft SCOM
 
-Publisher: Splunk \
-Connector Version: 2.2.6 \
-Product Vendor: Microsoft \
-Product Name: SCOM \
+Publisher: Splunk <br>
+Connector Version: 2.2.6 <br>
+Product Vendor: Microsoft <br>
+Product Name: SCOM <br>
 Minimum Product Version: 6.2.2
 
 This app integrates with Microsoft System Center Operations Manager (SCOM) to execute investigative actions
@@ -31,16 +31,16 @@ VARIABLE | REQUIRED | TYPE | DESCRIPTION
 
 ### Supported Actions
 
-[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration \
-[list endpoints](#action-list-endpoints) - List all the endpoints/sensors configured on the device \
-[list alerts](#action-list-alerts) - List all active alerts \
+[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration <br>
+[list endpoints](#action-list-endpoints) - List all the endpoints/sensors configured on the device <br>
+[list alerts](#action-list-alerts) - List all active alerts <br>
 [get device info](#action-get-device-info) - Get information about device
 
 ## action: 'test connectivity'
 
 Validate the asset configuration for connectivity using supplied configuration
 
-Type: **test** \
+Type: **test** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -55,7 +55,7 @@ No Output
 
 List all the endpoints/sensors configured on the device
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -108,7 +108,7 @@ summary.total_objects_successful | numeric | | 1 |
 
 List all active alerts
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -188,7 +188,7 @@ summary.total_objects_successful | numeric | | 1 |
 
 Get information about device
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 Either <b>ip</b> or <b>computer_name</b> needs to be specified. If <b>ip</b> is provided <b>computer_name</b> is ignored.
@@ -245,7 +245,7 @@ ______________________________________________________________________
 
 Auto-generated Splunk SOAR Connector documentation.
 
-Copyright 2025 Splunk Inc.
+Copyright 2026 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

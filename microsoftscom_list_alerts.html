@@ -11,7 +11,7 @@
 {% block widget_content %}
   <!-- Main Start Block -->
   <!--File: microsoftscom_list_alerts.html
-Copyright (c) 2017-2025 Splunk Inc.
+Copyright (c) 2017-2026 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -84,7 +84,7 @@ and limitations under the License.
               <td>Computer Name</td>
               <td>
                 <a href="javascript:;"
-                   onclick="context_menu(this, [{'contains': ['host name'], 'value': '{{ result.param.computer_name }}' }], 0, {{ container.id }}, null, false);">
+                   onclick="context_menu(this, [{'contains': ['host name'], 'value': '{{ result.param.computer_name|escapejs }}' }], 0, {{ container.id }}, null, false);">
                   {{ result.param.computer_name }}
                   &nbsp;
                   <span class="fa fa-caret-down" style="font-size: smaller;"></span>
