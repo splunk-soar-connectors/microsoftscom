@@ -56,7 +56,9 @@ class MicrosoftScomConnector(BaseConnector):
 
         self.save_progress(MSSCOM_CONNECTING_ENDPOINT_MSG)
         # Execute power shell command
-        status, response = self._execute_ps_command(action_result, self._encode_powershell_command("Get-ChildItem"))
+        status, response = self._execute_ps_command(
+            action_result, self._encode_powershell_command("Get-ChildItem")
+        )
 
         # Something went wrong
         if phantom.is_fail(status):
@@ -123,21 +125,31 @@ class MicrosoftScomConnector(BaseConnector):
         except InvalidCredentialsError as credentials_error:
             # In case of invalid credentials
             self.debug_print(MSSCOM_INVALID_CREDENTIAL_ERROR, credentials_error)
-            return action_result.set_status(phantom.APP_ERROR, MSSCOM_INVALID_CREDENTIAL_ERROR, credentials_error), resp_output
+            return action_result.set_status(
+                phantom.APP_ERROR, MSSCOM_INVALID_CREDENTIAL_ERROR, credentials_error
+            ), resp_output
         except exceptions.SSLError as ssl_error:
             # In case of SSL error
             self.debug_print(MSSCOM_ERROR_BAD_HANDSHAKE, ssl_error)
-            return action_result.set_status(phantom.APP_ERROR, MSSCOM_ERROR_BAD_HANDSHAKE, ssl_error), resp_output
+            return action_result.set_status(
+                phantom.APP_ERROR, MSSCOM_ERROR_BAD_HANDSHAKE, ssl_error
+            ), resp_output
         except exceptions.ConnectionError as conn_error:
             # In case of connection error
             self.debug_print(MSSCOM_ERROR_SERVER_CONNECTION, conn_error)
-            return action_result.set_status(phantom.APP_ERROR, MSSCOM_ERROR_SERVER_CONNECTION, conn_error), resp_output
+            return action_result.set_status(
+                phantom.APP_ERROR, MSSCOM_ERROR_SERVER_CONNECTION, conn_error
+            ), resp_output
         except WinRMTransportError as transport_error:
             self.debug_print(MSSCOM_TRANSPORT_ERROR, transport_error)
-            return action_result.set_status(phantom.APP_ERROR, MSSCOM_TRANSPORT_ERROR, transport_error), resp_output
+            return action_result.set_status(
+                phantom.APP_ERROR, MSSCOM_TRANSPORT_ERROR, transport_error
+            ), resp_output
         except Exception as e:
             self.debug_print(MSSCOM_EXCEPTION_OCCURRED, e)
-            return action_result.set_status(phantom.APP_ERROR, MSSCOM_EXCEPTION_OCCURRED, e), resp_output
+            return action_result.set_status(
+                phantom.APP_ERROR, MSSCOM_EXCEPTION_OCCURRED, e
+            ), resp_output
 
         try:
             # Execute command
@@ -147,11 +159,15 @@ class MicrosoftScomConnector(BaseConnector):
             protocol.close_shell(shell_id)
         except Exception as err:
             self.debug_print(MSSCOM_EXCEPTION_OCCURRED, err)
-            return action_result.set_status(phantom.APP_ERROR, MSSCOM_EXCEPTION_OCCURRED, err), resp_output
+            return action_result.set_status(
+                phantom.APP_ERROR, MSSCOM_EXCEPTION_OCCURRED, err
+            ), resp_output
 
         # In case of error in command execution
         if status_code:
-            return action_result.set_status(phantom.APP_ERROR, MSSCOM_EXCEPTION_OCCURRED, resp_error), resp_output
+            return action_result.set_status(
+                phantom.APP_ERROR, MSSCOM_EXCEPTION_OCCURRED, resp_error
+            ), resp_output
 
         return action_result.set_status(phantom.APP_SUCCESS), resp_output
 
@@ -175,7 +191,9 @@ class MicrosoftScomConnector(BaseConnector):
         command = f"{MSSCOM_GET_SCOM_AGENT_COMMAND} -DNSHostName {domain_filter} | {MSSCOM_CONVERT_TO_CSV_JSON_COMMAND}"
 
         # Execute power shell command
-        status, response = self._execute_ps_command(action_result, self._encode_powershell_command(command))
+        status, response = self._execute_ps_command(
+            action_result, self._encode_powershell_command(command)
+        )
 
         # Something went wrong while executing power shell command
         if phantom.is_fail(status):
@@ -224,7 +242,9 @@ class MicrosoftScomConnector(BaseConnector):
             command = f"{MSSCOM_GET_SCOM_ALERT_COMMAND} | {MSSCOM_CONVERT_TO_CSV_JSON_COMMAND}"
 
         # Execute power shell command
-        status, response = self._execute_ps_command(action_result, self._encode_powershell_command(command))
+        status, response = self._execute_ps_command(
+            action_result, self._encode_powershell_command(command)
+        )
 
         # Something went wrong
         if phantom.is_fail(status):
@@ -285,13 +305,17 @@ class MicrosoftScomConnector(BaseConnector):
 
         if not (ip_address or computer_name):
             self.debug_print(MSSCOM_PARAM_NOT_SPECIFIED.format("ip", "computer_name"))
-            return action_result.set_status(phantom.APP_ERROR, MSSCOM_PARAM_NOT_SPECIFIED.format("ip", "computer_name"))
+            return action_result.set_status(
+                phantom.APP_ERROR, MSSCOM_PARAM_NOT_SPECIFIED.format("ip", "computer_name")
+            )
 
         # Prepare power shell command
         command = f"{MSSCOM_GET_SCOM_AGENT_COMMAND} -DNSHostName *.* | {MSSCOM_CONVERT_TO_CSV_JSON_COMMAND}"
 
         # Execute power shell command
-        status, response = self._execute_ps_command(action_result, self._encode_powershell_command(command))
+        status, response = self._execute_ps_command(
+            action_result, self._encode_powershell_command(command)
+        )
 
         # Something went wrong while executing power shell command
         if phantom.is_fail(status):
@@ -382,7 +406,9 @@ class MicrosoftScomConnector(BaseConnector):
         # Optional config parameter
         self._verify_server_cert = config.get(MSSCOM_CONFIG_VERIFY_SSL, True)
         if not self._verify_server_cert:
-            self.debug_print("WARNING: TLS server certificate verification is disabled for this asset.")
+            self.debug_print(
+                "WARNING: TLS server certificate verification is disabled for this asset."
+            )
 
         return phantom.APP_SUCCESS
 
