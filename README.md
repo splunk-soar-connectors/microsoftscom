@@ -1,7 +1,7 @@
 # Microsoft SCOM
 
 Publisher: Splunk <br>
-Connector Version: 2.3.0 <br>
+Connector Version: 2.3.1 <br>
 Product Vendor: Microsoft <br>
 Product Name: SCOM <br>
 Minimum Product Version: 6.2.2
