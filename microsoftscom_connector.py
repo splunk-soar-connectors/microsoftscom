@@ -28,7 +28,7 @@ from winrm.exceptions import InvalidCredentialsError, WinRMTransportError
 from winrm.protocol import Protocol
 
 # Usage of the consts file is recommended
-from microsoftscom_consts import *
+import microsoftscom_consts as consts
 
 
 class MicrosoftScomConnector(BaseConnector):
@@ -54,7 +54,7 @@ class MicrosoftScomConnector(BaseConnector):
         # Add an action result object to self (BaseConnector) to represent the action for this param
         action_result = self.add_action_result(ActionResult(dict(param)))
 
-        self.save_progress(MSSCOM_CONNECTING_ENDPOINT_MSG)
+        self.save_progress(consts.MSSCOM_CONNECTING_ENDPOINT_MSG)
         # Execute power shell command
         status, response = self._execute_ps_command(
             action_result, self._encode_powershell_command("Get-ChildItem")
@@ -63,11 +63,11 @@ class MicrosoftScomConnector(BaseConnector):
         # Something went wrong
         if phantom.is_fail(status):
             self.debug_print(action_result.get_message())
-            self.save_progress(MSSCOM_TEST_CONNECTIVITY_FAIL)
+            self.save_progress(consts.MSSCOM_TEST_CONNECTIVITY_FAIL)
             return action_result.get_status()
 
         # Return success
-        self.save_progress(MSSCOM_TEST_CONNECTIVITY_PASS)
+        self.save_progress(consts.MSSCOM_TEST_CONNECTIVITY_PASS)
         return action_result.set_status(phantom.APP_SUCCESS)
 
     def _get_fips_enabled(self):
@@ -113,7 +113,7 @@ class MicrosoftScomConnector(BaseConnector):
             server_cert_validation = "validate"
 
         protocol = Protocol(
-            endpoint=MSSCOM_SERVER_URL.format(url=self._server_url),
+            endpoint=consts.MSSCOM_SERVER_URL.format(url=self._server_url),
             transport=transport,
             username=self._username,
             password=self._password,
@@ -124,31 +124,31 @@ class MicrosoftScomConnector(BaseConnector):
             shell_id = protocol.open_shell()
         except InvalidCredentialsError as credentials_error:
             # In case of invalid credentials
-            self.debug_print(MSSCOM_INVALID_CREDENTIAL_ERROR, credentials_error)
+            self.debug_print(consts.MSSCOM_INVALID_CREDENTIAL_ERROR, credentials_error)
             return action_result.set_status(
-                phantom.APP_ERROR, MSSCOM_INVALID_CREDENTIAL_ERROR, credentials_error
+                phantom.APP_ERROR, consts.MSSCOM_INVALID_CREDENTIAL_ERROR, credentials_error
             ), resp_output
         except exceptions.SSLError as ssl_error:
             # In case of SSL error
-            self.debug_print(MSSCOM_ERROR_BAD_HANDSHAKE, ssl_error)
+            self.debug_print(consts.MSSCOM_ERROR_BAD_HANDSHAKE, ssl_error)
             return action_result.set_status(
-                phantom.APP_ERROR, MSSCOM_ERROR_BAD_HANDSHAKE, ssl_error
+                phantom.APP_ERROR, consts.MSSCOM_ERROR_BAD_HANDSHAKE, ssl_error
             ), resp_output
         except exceptions.ConnectionError as conn_error:
             # In case of connection error
-            self.debug_print(MSSCOM_ERROR_SERVER_CONNECTION, conn_error)
+            self.debug_print(consts.MSSCOM_ERROR_SERVER_CONNECTION, conn_error)
             return action_result.set_status(
-                phantom.APP_ERROR, MSSCOM_ERROR_SERVER_CONNECTION, conn_error
+                phantom.APP_ERROR, consts.MSSCOM_ERROR_SERVER_CONNECTION, conn_error
             ), resp_output
         except WinRMTransportError as transport_error:
-            self.debug_print(MSSCOM_TRANSPORT_ERROR, transport_error)
+            self.debug_print(consts.MSSCOM_TRANSPORT_ERROR, transport_error)
             return action_result.set_status(
-                phantom.APP_ERROR, MSSCOM_TRANSPORT_ERROR, transport_error
+                phantom.APP_ERROR, consts.MSSCOM_TRANSPORT_ERROR, transport_error
             ), resp_output
         except Exception as e:
-            self.debug_print(MSSCOM_EXCEPTION_OCCURRED, e)
+            self.debug_print(consts.MSSCOM_EXCEPTION_OCCURRED, e)
             return action_result.set_status(
-                phantom.APP_ERROR, MSSCOM_EXCEPTION_OCCURRED, e
+                phantom.APP_ERROR, consts.MSSCOM_EXCEPTION_OCCURRED, e
             ), resp_output
 
         try:
@@ -158,15 +158,15 @@ class MicrosoftScomConnector(BaseConnector):
             protocol.cleanup_command(shell_id, command_id)
             protocol.close_shell(shell_id)
         except Exception as err:
-            self.debug_print(MSSCOM_EXCEPTION_OCCURRED, err)
+            self.debug_print(consts.MSSCOM_EXCEPTION_OCCURRED, err)
             return action_result.set_status(
-                phantom.APP_ERROR, MSSCOM_EXCEPTION_OCCURRED, err
+                phantom.APP_ERROR, consts.MSSCOM_EXCEPTION_OCCURRED, err
             ), resp_output
 
         # In case of error in command execution
         if status_code:
             return action_result.set_status(
-                phantom.APP_ERROR, MSSCOM_EXCEPTION_OCCURRED, resp_error
+                phantom.APP_ERROR, consts.MSSCOM_EXCEPTION_OCCURRED, resp_error
             ), resp_output
 
         return action_result.set_status(phantom.APP_SUCCESS), resp_output
@@ -184,11 +184,11 @@ class MicrosoftScomConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         # Optional values should use the .get() function
-        domain = param.get(MSSCOM_PARAM_DOMAIN, "*")
+        domain = param.get(consts.MSSCOM_PARAM_DOMAIN, "*")
 
         # Prepare power shell command
         domain_filter = self._quote_powershell_literal(f"*.{domain}")
-        command = f"{MSSCOM_GET_SCOM_AGENT_COMMAND} -DNSHostName {domain_filter} | {MSSCOM_CONVERT_TO_CSV_JSON_COMMAND}"
+        command = f"{consts.MSSCOM_GET_SCOM_AGENT_COMMAND} -DNSHostName {domain_filter} | {consts.MSSCOM_CONVERT_TO_CSV_JSON_COMMAND}"
 
         # Execute power shell command
         status, response = self._execute_ps_command(
@@ -210,8 +210,8 @@ class MicrosoftScomConnector(BaseConnector):
                     for item in response:
                         action_result.add_data(item)
         except Exception as e:
-            self.debug_print(MSSCOM_JSON_FORMAT_ERROR)
-            return action_result.set_status(phantom.APP_ERROR, MSSCOM_JSON_FORMAT_ERROR, e)
+            self.debug_print(consts.MSSCOM_JSON_FORMAT_ERROR)
+            return action_result.set_status(phantom.APP_ERROR, consts.MSSCOM_JSON_FORMAT_ERROR, e)
 
         # Update summary
         summary = action_result.update_summary({})
@@ -232,14 +232,14 @@ class MicrosoftScomConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         # Optional values should use the .get() function
-        computer_name = param.get(MSSCOM_PARAM_COMPUTER_NAME)
+        computer_name = param.get(consts.MSSCOM_PARAM_COMPUTER_NAME)
 
         # Prepare power shell command to execute
         if computer_name:
             computer_name_literal = self._quote_powershell_literal(computer_name)
-            command = f"{MSSCOM_GET_SCOM_ALERT_COMMAND} -ComputerName {computer_name_literal} | {MSSCOM_CONVERT_TO_CSV_JSON_COMMAND}"
+            command = f"{consts.MSSCOM_GET_SCOM_ALERT_COMMAND} -ComputerName {computer_name_literal} | {consts.MSSCOM_CONVERT_TO_CSV_JSON_COMMAND}"
         else:
-            command = f"{MSSCOM_GET_SCOM_ALERT_COMMAND} | {MSSCOM_CONVERT_TO_CSV_JSON_COMMAND}"
+            command = f"{consts.MSSCOM_GET_SCOM_ALERT_COMMAND} | {consts.MSSCOM_CONVERT_TO_CSV_JSON_COMMAND}"
 
         # Execute power shell command
         status, response = self._execute_ps_command(
@@ -264,8 +264,8 @@ class MicrosoftScomConnector(BaseConnector):
                     if item.get("ResolutionState") != "255":
                         action_result.add_data(item)
         except Exception as e:
-            self.debug_print(MSSCOM_JSON_FORMAT_ERROR)
-            return action_result.set_status(phantom.APP_ERROR, MSSCOM_JSON_FORMAT_ERROR, e)
+            self.debug_print(consts.MSSCOM_JSON_FORMAT_ERROR)
+            return action_result.set_status(phantom.APP_ERROR, consts.MSSCOM_JSON_FORMAT_ERROR, e)
 
         # Update summary
         summary = action_result.update_summary({})
@@ -304,13 +304,13 @@ class MicrosoftScomConnector(BaseConnector):
         computer_name = param.get("computer_name")
 
         if not (ip_address or computer_name):
-            self.debug_print(MSSCOM_PARAM_NOT_SPECIFIED.format("ip", "computer_name"))
+            self.debug_print(consts.MSSCOM_PARAM_NOT_SPECIFIED.format("ip", "computer_name"))
             return action_result.set_status(
-                phantom.APP_ERROR, MSSCOM_PARAM_NOT_SPECIFIED.format("ip", "computer_name")
+                phantom.APP_ERROR, consts.MSSCOM_PARAM_NOT_SPECIFIED.format("ip", "computer_name")
             )
 
         # Prepare power shell command
-        command = f"{MSSCOM_GET_SCOM_AGENT_COMMAND} -DNSHostName *.* | {MSSCOM_CONVERT_TO_CSV_JSON_COMMAND}"
+        command = f"{consts.MSSCOM_GET_SCOM_AGENT_COMMAND} -DNSHostName *.* | {consts.MSSCOM_CONVERT_TO_CSV_JSON_COMMAND}"
 
         # Execute power shell command
         status, response = self._execute_ps_command(
@@ -349,8 +349,8 @@ class MicrosoftScomConnector(BaseConnector):
                             action_result.add_data(item)
                             break
         except Exception as e:
-            self.debug_print(MSSCOM_JSON_FORMAT_ERROR)
-            return action_result.set_status(phantom.APP_ERROR, MSSCOM_JSON_FORMAT_ERROR, e)
+            self.debug_print(consts.MSSCOM_JSON_FORMAT_ERROR)
+            return action_result.set_status(phantom.APP_ERROR, consts.MSSCOM_JSON_FORMAT_ERROR, e)
 
         if not action_result.get_data_size():
             return action_result.set_status(phantom.APP_ERROR, "Device not found")
@@ -399,12 +399,12 @@ class MicrosoftScomConnector(BaseConnector):
         config = self.get_config()
         self.set_validator("ipv6", self._validate_ip)
         # Required config parameter
-        self._server_url = config[MSSCOM_CONFIG_SERVER_URL].strip("/")
-        self._username = config[MSSCOM_CONFIG_USERNAME]
-        self._password = config[MSSCOM_CONFIG_PASSWORD]
+        self._server_url = config[consts.MSSCOM_CONFIG_SERVER_URL].strip("/")
+        self._username = config[consts.MSSCOM_CONFIG_USERNAME]
+        self._password = config[consts.MSSCOM_CONFIG_PASSWORD]
 
         # Optional config parameter
-        self._verify_server_cert = config.get(MSSCOM_CONFIG_VERIFY_SSL, True)
+        self._verify_server_cert = config.get(consts.MSSCOM_CONFIG_VERIFY_SSL, True)
         if not self._verify_server_cert:
             self.debug_print(
                 "WARNING: TLS server certificate verification is disabled for this asset."
