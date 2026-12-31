@@ -14,12 +14,12 @@
     "utctime_updated": "2026-12-30T05:42:55.133524Z",
     "package_name": "phantom_microsoftscom",
     "main_module": "microsoftscom_connector.py",
-    "min_phantom_version": "6.2.2",
+    "min_phantom_version": "7.0.0",
     "fips_compliant": true,
     "latest_tested_versions": [
         "On Prem, Version 7.2.11719.0"
     ],
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "app_wizard_version": "1.0.0",
     "configuration": {
         "server_url": {
@@ -1070,40 +1070,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": [
-            {
-                "module": "cffi",
-                "input_file": "wheels/py39/cffi-2.0.0-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
-                "input_file_aarch64": "wheels/py39/cffi-2.0.0-cp39-cp39-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
-            },
-            {
-                "module": "cryptography",
-                "input_file": "wheels/py39/cryptography-49.0.0-cp39-abi3-manylinux_2_28_x86_64.whl",
-                "input_file_aarch64": "wheels/py39/cryptography-49.0.0-cp39-abi3-manylinux_2_28_aarch64.whl"
-            },
-            {
-                "module": "pycparser",
-                "input_file": "wheels/py3/pycparser-2.23-py3-none-any.whl"
-            },
-            {
-                "module": "pyspnego",
-                "input_file": "wheels/py3/pyspnego-0.12.1-py3-none-any.whl"
-            },
-            {
-                "module": "pywinrm",
-                "input_file": "wheels/shared/pywinrm-0.4.3-py2.py3-none-any.whl"
-            },
-            {
-                "module": "requests_ntlm",
-                "input_file": "wheels/py3/requests_ntlm-1.3.0-py3-none-any.whl"
-            },
-            {
-                "module": "typing_extensions",
-                "input_file": "wheels/py3/typing_extensions-4.16.0-py3-none-any.whl"
-            }
-        ]
-    },
     "pip313_dependencies": {
         "wheel": [
             {

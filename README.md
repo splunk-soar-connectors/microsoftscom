@@ -4,7 +4,7 @@ Publisher: Splunk <br>
 Connector Version: 2.3.1 <br>
 Product Vendor: Microsoft <br>
 Product Name: SCOM <br>
-Minimum Product Version: 6.2.2
+Minimum Product Version: 7.0.0
 
 This app integrates with Microsoft System Center Operations Manager (SCOM) to execute investigative actions
 
