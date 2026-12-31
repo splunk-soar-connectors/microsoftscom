@@ -56,7 +56,7 @@ class MicrosoftScomConnector(BaseConnector):
 
         self.save_progress(consts.MSSCOM_CONNECTING_ENDPOINT_MSG)
         # Execute power shell command
-        status, response = self._execute_ps_command(
+        status, _response = self._execute_ps_command(
             action_result, self._encode_powershell_command("Get-ChildItem")
         )
 
