@@ -1,4 +1,4 @@
-# File: microsoftscom_view.py
+# This source file is microsoftscom_view.py.
 #
 # Copyright (c) 2017-2026 Splunk Inc.
 #
